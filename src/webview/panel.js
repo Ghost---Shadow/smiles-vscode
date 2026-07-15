@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
 import { generateSVG } from '../rdkitRenderer';
+import { predictNmrShifts } from '../nmrPredictor';
 
 /**
  * Manages the webview panel for molecular structure visualization

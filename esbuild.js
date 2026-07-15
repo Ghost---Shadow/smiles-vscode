@@ -43,6 +43,22 @@ async function main() {
     console.warn('⚠ RDKit WASM file not found, RDKit rendering may not work');
   }
 
+  // Copy vamos-hose chunks to dist/chunks/ for NMR prediction
+  const hoseSrc = path.join(__dirname, 'node_modules', 'vamos-hose', 'chunks');
+  const hoseDest = path.join(distDir, 'chunks');
+  if (fs.existsSync(hoseSrc)) {
+    if (!fs.existsSync(hoseDest)) {
+      fs.mkdirSync(hoseDest, { recursive: true });
+    }
+    const chunkFiles = fs.readdirSync(hoseSrc).filter((f) => f.endsWith('.js'));
+    for (const file of chunkFiles) {
+      fs.copyFileSync(path.join(hoseSrc, file), path.join(hoseDest, file));
+    }
+    console.log(`✓ Copied ${chunkFiles.length} vamos-hose chunks to dist/chunks/`);
+  } else {
+    console.warn('⚠ vamos-hose chunks not found, NMR prediction may not work');
+  }
+
   const ctx = await esbuild.context({
     entryPoints: ['src/extension.js'],
     bundle: true,
